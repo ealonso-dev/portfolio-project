@@ -197,3 +197,23 @@ grid-template-columns: 1fr;
 padding: 16px;
 }
 }
+#toggle-goals-btn {
+background-color: #161922;
+color:#ffffff;
+border: 1px solid #00ffff;
+padding: 0.55rem 1rem;
+border-radius: 6px;
+cursor: pointer;
+transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+font-family: inherit;
+font-size: 0.95rem;
+font-weight: 600;
+margin-top: 0.5rem;
+}
+
+#toggle-goals-btn:hover,
+#toggle-goals-btn:focus-visible {
+background-color: rgba(0, 255, 255, 0.12);
+outline: 2px solid #00ffff;
+outline-offset: 2px;
+}   
