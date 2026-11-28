@@ -96,6 +96,7 @@ formStatus.textContent = "";
 }
 });
 }
+
 // 3. Optional Bonus: Fetch live GitHub profile data with error handling
 const loadGithubBtn = document.querySelector("#load-github-btn");
 const githubStatus = document.querySelector("#github-profile-status");
@@ -132,5 +133,46 @@ githubStatus.textContent = "GitHub profile loaded.";
 githubCard.setAttribute("hidden", "");
 githubStatus.textContent = "Unable to load GitHub data right now. Please try again later.";
 }
+});
+}
+
+// 4. Q1 Interactivity: Style changes on input + Dynamic list (createElement / appendChild)
+const listInput = document.querySelector("#list-item-input");
+const addListBtn = document.querySelector("#add-list-btn");
+const dynamicList = document.querySelector("#dynamic-item-list");
+
+if (listInput && addListBtn && dynamicList) {
+// Style changes in real time as the user types
+listInput.addEventListener("input", () => {
+const hasText = listInput.value.trim().length > 0;
+listInput.style.borderColor = hasText ? "#38bdf8" : "";
+listInput.style.backgroundColor = hasText ? "rgba(56, 189, 248, 0.12)" : "";
+});
+
+addListBtn.addEventListener("click", () => {
+const text = listInput.value.trim();
+if (!text) {
+return;
+}
+
+const li = document.createElement("li");
+const span = document.createElement("span");
+span.textContent = text;
+
+const deleteBtn = document.createElement("button");
+deleteBtn.type = "button";
+deleteBtn.textContent = "Remove";
+deleteBtn.addEventListener("click", () => {
+li.remove();
+});
+
+li.appendChild(span);
+li.appendChild(deleteBtn);
+dynamicList.appendChild(li);
+
+listInput.value = "";
+listInput.style.borderColor = "";
+listInput.style.backgroundColor = "";
+listInput.focus();
 });
 }
