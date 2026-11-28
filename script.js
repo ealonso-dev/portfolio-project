@@ -142,6 +142,7 @@ const addListBtn = document.querySelector("#add-list-btn");
 const dynamicList = document.querySelector("#dynamic-item-list");
 
 if (listInput && addListBtn && dynamicList) {
+    
 // Style changes in real time as the user types
 listInput.addEventListener("input", () => {
 const hasText = listInput.value.trim().length > 0;
