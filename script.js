@@ -96,3 +96,41 @@ formStatus.textContent = "";
 }
 });
 }
+// 3. Optional Bonus: Fetch live GitHub profile data with error handling
+const loadGithubBtn = document.querySelector("#load-github-btn");
+const githubStatus = document.querySelector("#github-profile-status");
+const githubCard = document.querySelector("#github-profile-card");
+const githubName = document.querySelector("#github-name");
+const githubBio = document.querySelector("#github-bio");
+const githubRepos = document.querySelector("#github-repos");
+
+if (loadGithubBtn && githubStatus && githubCard) {
+loadGithubBtn.addEventListener("click", async () => {
+githubStatus.textContent = "Loading GitHub profile...";
+
+try {
+const response = await fetch("https://api.github.com/users/ealonso-dev");
+if (!response.ok) {
+throw new Error("Could not load GitHub profile.");
+}
+
+const data = await response.json();
+
+if (githubName) {
+githubName.textContent = `Name / Handle: ${data.name || data.login}`;
+}
+if (githubBio) {
+githubBio.textContent = `Bio: ${data.bio || "Building web and cloud security projects."}`;
+}
+if (githubRepos) {
+githubRepos.textContent = `Public Repositories: ${data.public_repos ?? 0}`;
+}
+
+githubCard.removeAttribute("hidden");
+githubStatus.textContent = "GitHub profile loaded.";
+} catch (error) {
+githubCard.setAttribute("hidden", "");
+githubStatus.textContent = "Unable to load GitHub data right now. Please try again later.";
+}
+});
+}
