@@ -1,4 +1,4 @@
-//  1. Toggle extra goal details without page reload
+// 1. Toggle extra goal details without page reload
 const toggleGoalsBtn = document.querySelector("#toggle-goals-btn");
 const extraGoalsInfo = document.querySelector("#extra-goals-info");
 
@@ -48,7 +48,7 @@ setError(nameInput, nameError, "");
 
 if (emailInput) {
 emailInput.addEventListener("input", () => {
-    const val= emailInput.value.trim();
+const val = emailInput.value.trim();
 if (val !== "" && val.includes("@")) {
 setError(emailInput, emailError, "");
 }
@@ -69,22 +69,21 @@ let isValid = true;
 if (nameInput && nameInput.value.trim() === "") {
 setError(nameInput, nameError, "Please enter your name.");
 isValid = false;
-} 
-else {
+} else {
 setError(nameInput, nameError, "");
 }
+
 if (emailInput) {
 const emailVal = emailInput.value.trim();
 if (emailVal === "") {
 setError(emailInput, emailError, "Please enter your email address.");
 isValid = false;
 } else if (!emailVal.includes("@")) {
-
 setError(emailInput, emailError, "Please enter a valid email address.");
 isValid = false;
-} 
-else {
+} else {
 setError(emailInput, emailError, "");
+}
 }
 
 if (messageInput && messageInput.value.trim() === "") {
@@ -102,6 +101,8 @@ formStatus.textContent = "Please fill out all required fields before submitting.
 } else if (formStatus) {
 formStatus.textContent = "";
 }
+});
+}
 
 // 3. Optional Bonus: Fetch live GitHub profile data with error handling
 const loadGithubBtn = document.querySelector("#load-github-btn");
@@ -116,7 +117,7 @@ loadGithubBtn.addEventListener("click", async () => {
 githubStatus.textContent = "Loading GitHub profile...";
 
 try {
-const response = await fetch("https://api.github.com/users/ealonso-dev");
+const response = await fetch("https://api.github.com/users/ealon");
 if (!response.ok) {
 throw new Error("Could not load GitHub profile.");
 }
@@ -127,59 +128,17 @@ if (githubName) {
 githubName.textContent = `Name / Handle: ${data.name || data.login}`;
 }
 if (githubBio) {
-githubBio.textContent = `Bio: ${data.bio || "Building web and cloud security projects."}`;
+githubBio.textContent = `Bio: ${data.bio || "Building web and cloud projects"}`;
 }
 if (githubRepos) {
-githubRepos.textContent = `Public Repositories: ${data.public_repos ?? 0}`;
+githubRepos.textContent = `Public Repositories: ${data.public_repos}`;
 }
 
 githubCard.removeAttribute("hidden");
 githubStatus.textContent = "GitHub profile loaded.";
 } catch (error) {
 githubCard.setAttribute("hidden", "");
-githubStatus.textContent = "Unable to load GitHub data right now. Please try again later.";
+githubStatus.textContent = "Unable to load GitHub data right now";
 }
-});
-}
-
-// 4. Q1 Interactivity: Style changes on input + Dynamic list (createElement / appendChild)
-const listInput = document.querySelector("#list-item-input");
-const addListBtn = document.querySelector("#add-list-btn");
-const dynamicList = document.querySelector("#dynamic-item-list");
-
-if (listInput && addListBtn && dynamicList) {
-    
-// Style changes in real time as the user types
-listInput.addEventListener("input", () => {
-const hasText = listInput.value.trim().length > 0;
-listInput.style.borderColor = hasText ? "#38bdf8" : "";
-listInput.style.backgroundColor = hasText ? "rgba(56, 189, 248, 0.12)" : "";
-});
-
-addListBtn.addEventListener("click", () => {
-const text = listInput.value.trim();
-if (!text) {
-return;
-}
-
-const li = document.createElement("li");
-const span = document.createElement("span");
-span.textContent = text;
-
-const deleteBtn = document.createElement("button");
-deleteBtn.type = "button";
-deleteBtn.textContent = "Remove";
-deleteBtn.addEventListener("click", () => {
-li.remove();
-});
-
-li.appendChild(span);
-li.appendChild(deleteBtn);
-dynamicList.appendChild(li);
-
-listInput.value = "";
-listInput.style.borderColor = "";
-listInput.style.backgroundColor = "";
-listInput.focus();
 });
 }
