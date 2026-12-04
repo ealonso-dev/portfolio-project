@@ -117,7 +117,7 @@ loadGithubBtn.addEventListener("click", async () => {
 githubStatus.textContent = "Loading GitHub profile...";
 
 try {
-const response = await fetch("https://api.github.com/users/ealon");
+const response = await fetch("https://api.github.com/users/ealonso-dev");
 if (!response.ok) {
 throw new Error("Could not load GitHub profile.");
 }
