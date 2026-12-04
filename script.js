@@ -48,7 +48,8 @@ setError(nameInput, nameError, "");
 
 if (emailInput) {
 emailInput.addEventListener("input", () => {
-if (emailInput.value.trim() !== "") {
+    const val= emailInput.value.trim();
+if (val !== "" && val.includes("@")) {
 setError(emailInput, emailError, "");
 }
 });
@@ -70,6 +71,17 @@ setError(nameInput, nameError, "Please enter your name.");
 isValid = false;
 } else {
 setError(nameInput, nameError, "");
+}
+if (emailInput) {
+const emailVal = emailInput.value.trim();
+if (emailVal === "") {
+setError(emailInput, emailError, "Please enter your email address.");
+isValid = false;
+} else if (!emailVal.includes("@")) {
+setError(emailInput, emailError, "Please enter a valid email address.");
+isValid = false;
+} else {
+setError(emailInput, emailError, "");
 }
 
 if (emailInput && emailInput.value.trim() === "") {
