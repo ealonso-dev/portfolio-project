@@ -103,10 +103,8 @@ event.preventDefault();
 if (formStatus) {
 formStatus.textContent = "Please fill out all required fields before submitting.";
 }
-} else if (formStatus) {
+ else if (formStatus) {
 formStatus.textContent = "";
-}
-});
 }
 
 // 3. Optional Bonus: Fetch live GitHub profile data with error handling
