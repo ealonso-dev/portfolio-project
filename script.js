@@ -87,13 +87,6 @@ else {
 setError(emailInput, emailError, "");
 }
 
-if (emailInput && emailInput.value.trim() === "") {
-setError(emailInput, emailError, "Please enter your email address.");
-isValid = false;
-} else {
-setError(emailInput, emailError, "");
-}
-
 if (messageInput && messageInput.value.trim() === "") {
 setError(messageInput, messageError, "Please enter a message.");
 isValid = false;
