@@ -106,7 +106,7 @@ event.preventDefault();
 if (formStatus) {
 formStatus.textContent = "Please fill out all required fields before submitting.";
 }
-else if (formStatus) {
+} else if (formStatus) {
 formStatus.textContent = "";
 }
 
