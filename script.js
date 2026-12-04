@@ -69,7 +69,8 @@ let isValid = true;
 if (nameInput && nameInput.value.trim() === "") {
 setError(nameInput, nameError, "Please enter your name.");
 isValid = false;
-} else {
+} 
+else {
 setError(nameInput, nameError, "");
 }
 if (emailInput) {
@@ -78,9 +79,11 @@ if (emailVal === "") {
 setError(emailInput, emailError, "Please enter your email address.");
 isValid = false;
 } else if (!emailVal.includes("@")) {
+
 setError(emailInput, emailError, "Please enter a valid email address.");
 isValid = false;
-} else {
+} 
+else {
 setError(emailInput, emailError, "");
 }
 
@@ -103,7 +106,7 @@ event.preventDefault();
 if (formStatus) {
 formStatus.textContent = "Please fill out all required fields before submitting.";
 }
- else if (formStatus) {
+else if (formStatus) {
 formStatus.textContent = "";
 }
 
