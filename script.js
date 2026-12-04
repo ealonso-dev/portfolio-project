@@ -17,7 +17,7 @@ toggleGoalsBtn.textContent = "Show Extra Goal Notes";
 });
 }
 
-// 2. Contact Form Validation: DOM error messages + auto-clear on input
+// 2. Contact Form Validation: DOM error messages + clear status feedback
 const contactForm = document.querySelector("#contact-form");
 const nameInput = document.querySelector("#visitor-name");
 const emailInput = document.querySelector("#visitor-email");
@@ -43,6 +43,9 @@ nameInput.addEventListener("input", () => {
 if (nameInput.value.trim() !== "") {
 setError(nameInput, nameError, "");
 }
+if (formStatus) {
+formStatus.textContent = "";
+}
 });
 }
 
@@ -52,6 +55,9 @@ const val = emailInput.value.trim();
 if (val !== "" && val.includes("@")) {
 setError(emailInput, emailError, "");
 }
+if (formStatus) {
+formStatus.textContent = "";
+}
 });
 }
 
@@ -60,10 +66,14 @@ messageInput.addEventListener("input", () => {
 if (messageInput.value.trim() !== "") {
 setError(messageInput, messageError, "");
 }
+if (formStatus) {
+formStatus.textContent = "";
+}
 });
 }
 
 contactForm.addEventListener("submit", (event) => {
+event.preventDefault();
 let isValid = true;
 
 if (nameInput && nameInput.value.trim() === "") {
@@ -94,17 +104,20 @@ setError(messageInput, messageError, "");
 }
 
 if (!isValid) {
-event.preventDefault();
 if (formStatus) {
-formStatus.textContent = "Please fill out all required fields before submitting.";
+formStatus.textContent = "Please fix the highlighted fields above.";
 }
-} else if (formStatus) {
-formStatus.textContent = "";
+return;
 }
+
+if (formStatus) {
+formStatus.textContent = "Message ready / validated! (No backend email service connected yet.)";
+}
+contactForm.reset();
 });
 }
 
-// 3. Optional Bonus: Fetch live GitHub profile data with error handling
+// 3. Fetch live GitHub profile data with error handling
 const loadGithubBtn = document.querySelector("#load-github-btn");
 const githubStatus = document.querySelector("#github-profile-status");
 const githubCard = document.querySelector("#github-profile-card");
@@ -128,7 +141,7 @@ if (githubName) {
 githubName.textContent = `Name / Handle: ${data.name || data.login}`;
 }
 if (githubBio) {
-githubBio.textContent = `Bio: ${data.bio || "Building web and cloud projects"}`;
+githubBio.textContent = `Bio: ${data.bio || "No bio set yet."}`;
 }
 if (githubRepos) {
 githubRepos.textContent = `Public Repositories: ${data.public_repos}`;
@@ -138,7 +151,8 @@ githubCard.removeAttribute("hidden");
 githubStatus.textContent = "GitHub profile loaded.";
 } catch (error) {
 githubCard.setAttribute("hidden", "");
-githubStatus.textContent = "Unable to load GitHub data right now";
+githubStatus.textContent = "Unable to load GitHub data right now.";
+console.error(error);
 }
 });
 }
